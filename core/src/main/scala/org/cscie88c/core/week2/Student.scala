@@ -1,21 +1,27 @@
 package org.cscie88c.core.week2
 
 /** A single entry in the student table.
- *
- * @param id        unique identifier for the student
- * @param firstName the student's given name
- * @param lastName  the student's family name
- * @param email     the student's email address
- * @param gender    the student's gender
- * @param country   the student's country
- */
+  *
+  * @param id
+  *   unique identifier for the student
+  * @param firstName
+  *   the student's given name
+  * @param lastName
+  *   the student's family name
+  * @param email
+  *   the student's email address
+  * @param gender
+  *   the student's gender
+  * @param country
+  *   the student's country
+  */
 final case class Student(
-  id: Int,
-  firstName: String,
-  lastName: String,
-  email: String,
-  gender: String,
-  country: String
+    id: Int,
+    firstName: String,
+    lastName: String,
+    email: String,
+    gender: String,
+    country: String
 )
 
 //noinspection FilterSize
@@ -41,20 +47,24 @@ object Student {
   ).map(Student.apply)
 
   /** Finds the full names of every student in a given country.
-   *
-   * @param country the country to filter by, e.g. "China"
-   * @return full names in table order; empty if no student matches
-   */
+    *
+    * @param country
+    *   the country to filter by, e.g. "China"
+    * @return
+    *   full names in table order; empty if no student matches
+    */
   def studentNamesByCountry(country: String): List[String] =
     allStudents
       .filter(_.country == country)
       .map(student => s"${student.firstName} ${student.lastName}")
 
   /** Counts the students in a given country.
-   *
-   * @param country the country to filter by, e.g. "China"
-   * @return the number of matching students; 0 if none match
-   */
+    *
+    * @param country
+    *   the country to filter by, e.g. "China"
+    * @return
+    *   the number of matching students; 0 if none match
+    */
   def studentTotalsByCountry(country: String): Int =
     allStudents
       .filter(_.country == country)

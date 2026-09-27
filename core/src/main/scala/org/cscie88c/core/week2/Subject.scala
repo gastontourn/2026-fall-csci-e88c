@@ -1,15 +1,18 @@
 package org.cscie88c.core.week2
 
 /** A single entry in the subject table.
- *
- * @param id     unique identifier for the subject
- * @param name   the subject's display name, e.g. "Math"
- * @param isSTEM true if the subject is STEM
- */
+  *
+  * @param id
+  *   unique identifier for the subject
+  * @param name
+  *   the subject's display name, e.g. "Math"
+  * @param isSTEM
+  *   true if the subject is STEM
+  */
 final case class Subject(
-  id: Int,
-  name: String,
-  isSTEM: Boolean,
+    id: Int,
+    name: String,
+    isSTEM: Boolean
 )
 
 object Subject {
@@ -35,5 +38,5 @@ object Subject {
     // downstream, and malformed rows fail at parse rather than silently later.
     allSubjects
       .filter(_.isSTEM)
-  
+
 }

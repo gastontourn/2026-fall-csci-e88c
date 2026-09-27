@@ -5,6 +5,7 @@ ThisBuild / version := "0.1.0-SNAPSHOT"
 val circeVersion = "0.13.0"
 val pureconfigVersion = "0.15.0"
 val catsVersion = "2.2.0"
+val algebirdVersion = "0.13.10"
 
 lazy val scalaTest = Seq(
     "org.scalatest" %% "scalatest" % "3.2.19" % Test,
@@ -87,6 +88,7 @@ lazy val beam = project
   .settings(
     commonSettings,
     // Beam module settings
+    libraryDependencies += "com.twitter" %% "algebird-core" % algebirdVersion
   )
   .dependsOn(core)
   .enablePlugins(JavaAppPackaging)
