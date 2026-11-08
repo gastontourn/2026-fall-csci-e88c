@@ -8,7 +8,6 @@ object SparkJob {
     val spark = SparkSession
       .builder()
       .appName("SampleSparkJob")
-      .master("local[*]")
       .getOrCreate()
 
     import spark.implicits._
